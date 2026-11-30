@@ -160,7 +160,7 @@
                             Due to national security and military confidentiality regulations at the <strong>Royal Thai Survey Department (RTSD)</strong>, actual operational screenshots, internal interfaces, and real survey datasets cannot be publicly disclosed. All architecture designs, benchmark metrics, and code snippets presented on this page are constructed using synthetic mock data strictly for academic showcase purposes.
                         </p>
                         <p class="text-slate-300 border-t border-amber-500/20 pt-2">
-                            เนื่องจากสถานที่ฝึกสหกิจศึกษาเป็นส่วนงานราชการทหารที่เกี่ยวข้องกับความมั่นคงของชาติ จึงไม่สามารถเผยแพร่ภาพหน้าจอระบบจริง สภาพแวดล้อมการทำงานภายใน หรือข้อมูลพิกัดสำรวจจริงต่อสาธารณะได้ ทั้งนี้ ตัวอย่างโค้ด สถาปัตยกรรมระบบ และผลการทดสอบทั้งหมดที่นำเสนอในหน้านี้ จึงได้จัดทำขึ้นบนสภาพแวดล้อมจำลองด้วยชุดข้อมูลสังเคราะห์ (Synthetic Mock Data) เพื่อประกอบการนำเสนอเชิงวิชาการเท่านั้น
+                            เนื่องจากสถานที่ฝึกสหกิจศึกษาเป็นส่วนงานราชการทหารที่เกี่ยวข้องกับความมั่นคงของชาติ จึงไม่สามารถเผยแพร่ภาพหน้าจอระบบจริง สภาพแวดล้อมการทำงานภายใน หรือข้อมูลพิกัดสำรวจจริงต่อสาธารณะได้ ทั้งนี้ ตัวอย่างโค้ด สถาปัตยกรรมระบบ และผลการทดสอบทั้งหมดที่นำเสนอในหน้านี้ จัดทำขึ้นบนสภาพแวดล้อมจำลองด้วยชุดข้อมูลสังเคราะห์ (Synthetic Mock Data) เพื่อประกอบการนำเสนอเชิงวิชาการเท่านั้น
                         </p>
                     </div>
                 </div>
@@ -296,7 +296,7 @@
                     <div class="flex items-center space-x-3 mb-4">
                         <div class="w-10 h-10 rounded-lg bg-blue-950 border border-blue-800 flex items-center justify-center text-blue-400 font-bold">1</div>
                         <div>
-                            <h3 class="text-lg font-bold text-white">Threaded Connection Pool with FastAPI Lifespan (<code class="text-cyan-400 text-sm">maxconn=65</code>)</h3>
+                            <h3 class="text-lg font-bold text-white">ThreadedConnectionPool with FastAPI Lifespan (<code class="text-cyan-400 text-sm">maxconn=65</code>)</h3>
                             <p class="text-xs text-slate-400">Eliminating per-request TCP handshakes with thread-safe connection reuse and guaranteed cleanup.</p>
                         </div>
                     </div>
@@ -328,12 +328,12 @@ app = FastAPI(lifespan=lifespan)</code></pre>
                     <div class="flex items-center space-x-3 mb-4">
                         <div class="w-10 h-10 rounded-lg bg-cyan-950 border border-cyan-800 flex items-center justify-center text-cyan-400 font-bold">2</div>
                         <div>
-                            <h3 class="text-lg font-bold text-white">Geometric Boundary Validation (<code class="text-emerald-400 text-sm">ST_Contains</code>) &amp; Proximity Search (<code class="text-emerald-400 text-sm">ST_DWithin</code>)</h3>
+                            <h3 class="text-lg font-bold text-white">Geometric Boundary Validation (<code class="text-emerald-400 text-sm">ST_Covers</code>) &amp; Proximity Search (<code class="text-emerald-400 text-sm">ST_DWithin</code>)</h3>
                             <p class="text-xs text-slate-400">Upgrading from coarse bounding boxes to true polygon geometry validation and radius queries.</p>
                         </div>
                     </div>
                     <p class="text-slate-300 text-sm mb-4 leading-relaxed">
-                        Incoming WGS84 coordinates pass through API Key authentication and Pydantic validation before PostGIS verifies point-in-polygon containment against Bangkok administrative boundaries using <code class="text-emerald-400">ST_Contains</code> (rejecting out-of-bounds points with HTTP 422). Additional endpoints support batch UPSERT (<code class="text-emerald-400">execute_values</code>), radius search (<code class="text-emerald-400">ST_DWithin</code>), and RFC 7946 GeoJSON export.
+                        Incoming WGS84 coordinates pass through API Key authentication and Pydantic validation before PostGIS verifies point-in-polygon coverage against Bangkok administrative boundaries using <code class="text-emerald-400">ST_Covers</code> (rejecting out-of-bounds points with HTTP 422). Additional endpoints support batch UPSERT (<code class="text-emerald-400">execute_values</code>), radius search (<code class="text-emerald-400">ST_DWithin</code>), and RFC 7946 GeoJSON export.
                     </p>
                     <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 overflow-x-auto">
                         <pre class="code-block text-xs text-emerald-300"><code>-- Verify point lies inside true Bangkok polygon boundary &amp; query nearby GCPs
@@ -404,7 +404,7 @@ ORDER BY distance_m ASC;</code></pre>
                         </div>
                     </div>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Stores <code class="text-slate-200">survey_points</code> with geometry/geography columns, executing <code class="text-slate-200">ST_Contains</code> and <code class="text-slate-200">ST_DWithin</code> accelerated by R-Tree GiST indexes.
+                        Stores <code class="text-slate-200">survey_points</code> with geometry/geography columns, executing <code class="text-slate-200">ST_Covers</code> and <code class="text-slate-200">ST_DWithin</code> accelerated by R-Tree GiST indexes.
                     </p>
                 </div>
 
@@ -501,7 +501,7 @@ ORDER BY distance_m ASC;</code></pre>
                 <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl text-center">
                     <span class="text-xs text-slate-400 block mb-1">Post-GiST Latency</span>
                     <span class="text-2xl sm:text-3xl font-extrabold text-blue-400">P50 &lt; 20ms</span>
-                    <span class="text-[10px] text-slate-500 block mt-1">P95 &lt; 45ms (7.54ms avg sample)</span>
+                    <span class="text-[10px] text-slate-500 block mt-1">P95 &lt; 45ms (P50: 7.54ms / P95: 30.17ms in 142-req sample)</span>
                 </div>
             </div>
 
@@ -600,7 +600,7 @@ ORDER BY distance_m ASC;</code></pre>
         <section id="reviewer-notes" class="scroll-mt-24">
             <div class="border-l-4 border-teal-500 pl-4 mb-6">
                 <span class="text-xs uppercase font-bold tracking-wider text-teal-400">Section 05 • Advisor Feedback &amp; Technical Resolution</span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Addressing Evaluation Questions &amp; Consistency </h2>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Addressing Evaluation Questions &amp; Consistency • ข้อสังเกตจากอาจารย์</h2>
             </div>
 
             <p class="text-slate-300 mb-8 leading-relaxed">
@@ -756,12 +756,13 @@ ORDER BY distance_m ASC;</code></pre>
             const markdownSummary = `# RTSD Spatial API Server (Royal Thai Survey Department)
 **Author:** Chatra-Danai Emphandhu (6687077) | Faculty of ICT, Mahidol University
 **Context:** Cooperative Education Internship at Data Service & Map Information Center, RTSD
+**Portfolio:** https://chatra-danai.github.io/Chatra-Danai_Showcase_Cooperative_Education/
 **Compliance:** Due to national security regulations, no real screenshots or classified data are shown; all code and metrics use synthetic mock data strictly for academic showcase purposes.
 
 ## Highlights:
 - Upgraded database pooling to ThreadedConnectionPool (maxconn=65) scoped for 50-60 concurrent user prototype benchmarks, improving 50-user success rate from 40.0% to 100.0% (0.00% error).
 - Clarified that high concurrency impacts latency and connection pool availability—not coordinate calculation accuracy.
-- Added ST_Contains polygon validation, ST_DWithin radius search, and GiST spatial indexing (P50 < 20 ms at 60 concurrent users).`;
+- Added ST_Covers polygon boundary validation, ST_DWithin radius search, and GiST spatial indexing (P50 < 20 ms at 60 concurrent users).`;
 
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(markdownSummary).then(() => {
